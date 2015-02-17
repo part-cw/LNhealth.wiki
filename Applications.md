@@ -1,0 +1,1 @@
+LambdaNative applications live in the `apps` framework subdirectory.
