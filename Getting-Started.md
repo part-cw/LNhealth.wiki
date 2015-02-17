@@ -1,0 +1,1 @@
+Please see [LambdaNative: Getting started](https://github.com/part-cw/lambdanative/wiki/Getting-Started) for instructions of how the setup [LambdaNative](https://github.com/part-cw/lambdanative).
