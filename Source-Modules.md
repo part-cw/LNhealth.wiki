@@ -1,0 +1,1 @@
+Modules are located in the `./modules` framework subdirectory, and offer a simple way to modularize code and share it between applications. 
