@@ -1,2 +1,2 @@
 # Application: [LNhealth](../blob/master/apps/LNhealth)
-LNhealth - an app for developing advanced data collection applications, covering sensing, data collection (surveys), dat storage and retrieval, and interoperable data exchange.
+LNhealth - an app for developing advanced data collection applications, covering sensing, data collection (surveys), data storage and retrieval, and interoperable data exchange.
