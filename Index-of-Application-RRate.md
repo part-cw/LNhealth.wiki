@@ -2,7 +2,17 @@
 RRate - an app for measuring and confirming respiratory rate. This is a thin wrapper around the [rrate](../blob/master/modules/rrate) module
 
 ## Uploading data to REDCap
-In the last page of the settings in RRate, there is an option to save data to upload to REDCap. Checking the top checkbox will reveal a form that needs to be filled out.
+You will need a REDCap project with an instrument with exactly the following text fields:
+
+| Field | Description |
+|-------|-------------|
+| `rrate_rate` | The recorded respiratory rate, rounded to the nearest integer. |
+| `rrate_time` | The time at which the data was uploaded to REDCap. |
+| `rrate_taps` | A list of tap times separated by semicolons. The first value is the date and time of the first tap; the remaining values are the seconds elapsed since the first tap. |
+
+Remember that if your project is longitudinal, you will need to designate the instrument for the event you wish to record to.
+
+In the last page of the settings in RRate, there is an option to save data to upload to REDCap. Checking the top checkbox will reveal a form that needs to be filled out. Below are description of the required fields.
 
 ![](images/redcap_settings.png) ![](images/redcap_settings_long_rep.png)
 
@@ -11,6 +21,14 @@ In the last page of the settings in RRate, there is an option to save data to up
 | Host  | The domain name of your REDCap application without the protocol prefix (e.g. `rc.bcchr.ca`). |
 | URL   | The path to your REDCap application API with slashes. For instance, if your REDCap application frontend can be found at https://rc.bcchr.ca/redcap/, then the URL is likely to be at `/redcap/api/`.|
 | API Token | The token that can be found on the API page under Applications in the project sidebar. You may need to [request for a token](https://rc.bcchr.ca/redcap_demo/api/help/?content=tokens). It will be a string of 32 alphanumeric characters. |
-| Longitudinal project? | |
-| Repeatable instruments? | |
-| Upload all on save? | |
+| Longitudinal project? | If your REDCap project is longitudinal, as set in Project Setup > Enable optional modules and customizations > Repeatable instruments and events, please check this checkbox. |
+| Event | The event for which you wish to record data. The instrument containing the three `rrate` fields must be configured for this event. This textbox is required only when longitudinal project has been checked. Event names can be viewed at Project Setup > Define My Events, and often follow the format `<event-name>_1_arm_1`. |
+| Repeatable events? | If the event for which you are recording is repeatable, please check this checkbox so that all data will be recorded to separate instances of this event.
+| Repeatable instruments? | If the instrument containing the three `rrate` fields is repeatable in the event for which you are recording, please check this checkbox so that all data will be recorded to separate instances of the instrument in the event. |
+| Instrument | The instrument containing the three `rrate` fields. Because field names are unique across a project, there is no need to provide the name of the instrument; however, if your instrument is repeatable, the name is required to find the next available instance index. This textbox is therefore required only when repeatable instruments has been checked. The instrument names can be viewed at Project Setup > Online Designer and typically follow the format `example_instrument_name` (if the instrument is named "Example Instrument Name"). |
+| Upload all on save? | If checked, all data will be attempted to be uploaded to REDCap when pressing save (see next next screenshot). Otherwise, a red Upload button will appear at the bottom of the page when you have taken data, and can be pressed to upload the data and erase it from local memory if the upload succeeds. |
+
+For instance, with the following settings, if I want to upload to Evaluation 1, I will need to provide the event name `evaluation_1_arm_1` and check the repeatable events box; if I want to upload to Evaluation 2 or 3, I will need to provide the event name and the instrument name `rrate_test` and check the repeatable instruments box. Of course, it is not possible to check box the repeatable instruments and events checkbox simultaneously. 
+
+![](images/redcap_project_repeatable.png)
+
