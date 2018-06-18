@@ -1,6 +1,6 @@
 # Module: [sharevitalsigns](https://github.com/part-cw/LNhealth/blob/master/modules/sharevitalsigns)
 
-Module for sharing vital signs such as heart rate, respiratory rate, SpO2, or temperature between different apps. See ["Sharing Vital Signs between mobile phone applications"](https://www.ncbi.nlm.nih.gov/pubmed/25570781) for more details.
+Module for sharing vital signs such as heart rate, respiratory rate, SpO2, or temperature between different apps. See ["Sharing Vital Signs between mobile phone applications"](https://www.ncbi.nlm.nih.gov/pubmed/25570781) and the [ShareVitalSigns repository](https://github.com/part-cw/sharevitalsigns/wiki/ShareVitalSigns-library) for more details.
 
 ### Functions in this module:
 
