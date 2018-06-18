@@ -32,3 +32,6 @@ For instance, with the following settings, if I want to upload to Evaluation 1, 
 
 ![](images/redcap_project_repeatable.png)
 
+If you have checked the upload to REDCap box, after you have taken a respiratory rate measurement and pressed the yes button, you will be taken to the REDCap save page. Here, enter a numerical record number (i.e. study ID, patient number, etc.) and press the Save button to save your data to disk. If you have checked the upload on save option in the settings, it will begin to upload your data to REDCap. 
+
+![](images/redcap_save.png)
