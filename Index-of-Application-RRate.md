@@ -4,7 +4,7 @@ RRate - an app for measuring and confirming respiratory rate. This is a thin wra
 ## Uploading data to REDCap
 In the last page of the settings in RRate, there is an option to save data to upload to REDCap. Checking the top checkbox will reveal a form that needs to be filled out.
 
-![](images/redcap_settings.png)
+![](images/redcap_settings.png) ![](images/redcap_settings_long_rep.png)
 
 | Field | Description |
 |-------|-------------|
