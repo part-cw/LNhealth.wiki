@@ -12,6 +12,8 @@ You will need a REDCap project with an instrument with exactly the following tex
 
 Remember that if your project is longitudinal, you will need to designate the instrument for the event you wish to record to.
 
+### REDCap settings
+
 In the last page of the settings in RRate, there is an option to save data to upload to REDCap. Checking the top checkbox will reveal a form that needs to be filled out. Below are description of the required fields.
 
 ![](images/redcap_settings.png) ![](images/redcap_settings_long_rep.png)
@@ -32,6 +34,16 @@ For instance, with the following settings, if I want to upload to Evaluation 1, 
 
 ![](images/redcap_project_repeatable.png)
 
+### Saving data for REDCap
+
 If you have checked the upload to REDCap box, after you have taken a respiratory rate measurement and pressed the yes button, you will be taken to the REDCap save page. Here, enter a numerical record number (i.e. study ID, patient number, etc.) and press the Save button to save your data to disk. If you have checked the upload on save option in the settings, it will begin to upload your data to REDCap. 
 
 ![](images/redcap_save.png)
+
+### Uploading data to REDCap
+
+When you press the Upload button (or the Save button with upload on save enabled), the screen will display the progress of your upload and show a final popup. If the upload was successful, the popup in the screenshot on the left will be displayed; if the upload had failed, the popup in the screenshot on the right will be displayed. There are many reasons why an upload may have failed; make sure that your fields are all correct and properly formatted (no trailing spaces, URL begins with a leading forward slash, Host has no prefix or slashes, etc.), and that you have checked the appropriate checkboxes in terms of being a longitudinal or repeatable project.
+
+Note that if you don't check repeatable events or instruments when your event or instrument is repeatable, it will upload only the latest data for each record number to the very first instance and overwrite it, and if you check repeatable events or instruments when it is not repeatable and there already exists data there, the upload will fail.
+
+![](images/redcap_success.png) ![](images/redcap_failed.png)
