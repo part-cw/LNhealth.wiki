@@ -6,4 +6,4 @@
 
 ### [[Modules|Modules]] ###
 + [[rrate|Index-of-Module-rrate]]
-+ [[rrate|Index-of-Module-sharevitalsigns]]
++ [[sharevitalsigns|Index-of-Module-sharevitalsigns]]
