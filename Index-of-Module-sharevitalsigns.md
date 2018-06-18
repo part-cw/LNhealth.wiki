@@ -1,0 +1,34 @@
+# Module: [sharevitalsigns](https://github.com/part-cw/LNhealth/blob/master/modules/sharevitalsigns)
+
+Module for sharing vital signs such as heart rate, respiratory rate, SpO2, or temperature between different apps. See ["Sharing Vital Signs between mobile phone applications"](https://www.ncbi.nlm.nih.gov/pubmed/25570781) for more details.
+
+### Functions in this module:
+
+| Function | Used by vital sign: | Short Description |
+|----------|---------|-------------------|
+| [(svs-pass-vitalsign value quality vital)](svs-pass-vitalsign) | Provider | Send a result of measured vital sign to the android runtime so it can be shared to other apps |
+| [(svs-confirmationdialog msg ok cancel)](svs-confirmationdialog) | Provider | Open a dialog window to end measurement send vital sign and close app |
+| [(svs-finish)](svs-finish) | Provider | Send vital sign and close app |
+| [(svs-get-vitalsign)](svs-get-vitalsign) | Provider | Ask for vital sign requested |
+| [(svs-register-vitalsign svs_sign)](svs-register-vitalsign) | Provider | Register a provided vital sign that we can export |
+| [(svs-request-vitalsign svs_sign)](svs-request-vitalsign) | Requester | Send an intent to request a given vital sign |
+| [(svs-retrieve-vitalsign svs_sign)](svs-retrieve-vitalsign) | Requester | Retrieve requested vital sign |
+
+`svs_sign` is always one of the following defined constants:
+
+| SVS Sign | Vital |
+|----------|-------|
+| `VITALSIGN_HR` | Heart rate |
+| `VITALSIGN_RR` | Respiratory rate |
+| `VITALSIGN_SPO2` | SpO2 (peripheral blood oxygen saturation) |
+| `VITALSIGN_TEMP` | Body temperature |
+| `VITALSIGN_PO` | Pulse oximetry (heart rate & SpO2) |
+
+### Example workflow:
+1. The requester states the vital sign it wishes to obtain by calling `(svs-request-vitalsign VITALSIGN_RR)` (in this example, it wants a respiratory rate).
+2. The requester periodically polls `(svs-retrieve-vitalsign VITALSIGN_RR)` to see if the respiratory rate has been provided yet.
+3. The provider states that it can provide a respiratory rate by calling `(svs-register-vitalsign VITALSIGN_RR)`.
+4. The provider can check if a respiratory rate has been asked for by checking if `(eq? (svs-get-vitalsign) VITALSIGN_RR)`.
+5. When the provider has obtained a measurement of the respiratory rate, it passes the value along by calling `(svs-pass-vitalsign 16 90 VITALSIGN_RR)`, where it is passing a respiratory rate of 16 breaths per minute with a confidence of 90%.
+6. The provider finalizes sending the vital sign and closes the app by calling `(svs-finish)`.
+7. Alternatively, the provider can open a confirmation dialog box by calling `(svs-confirmationdialog "Measure finished. Send data?" "OK" "Cancel")`, which will call the equivalent of `svs-finish` if OK is pressed. Note that this is an Android dialog box.
