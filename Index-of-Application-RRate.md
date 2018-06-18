@@ -46,4 +46,4 @@ When you press the Upload button (or the Save button with upload on save enabled
 
 Note that if you don't check repeatable events or instruments when your event or instrument is repeatable, it will upload only the latest data for each record number to the very first instance and overwrite it, and if you check repeatable events or instruments when it is not repeatable and there already exists data there, the upload will fail.
 
-![](images/redcap_success.png) ![](images/redcap_failed.png)
+![](images/redcap_upload_success.png) ![](images/redcap_upload_failed.png)
