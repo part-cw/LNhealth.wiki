@@ -14,4 +14,4 @@ Module for measuring and confirming respiratory rate.
 | [(rrate-set-mute-headset mute?)](rrate-set-mute-headset) | Mutes the volume (e.g. during breathing); default is false |
 | [(rrate-is-muted-headset)](rrate-is-muted-headset) | Gets whether volume is muted |
 | [(rrate-set-oneminute oneminute?)](rrate-set-oneminute) | Records taps for one minute instead of using the tap number and consistency to determine when to stop |
-| [(rrate-set-timeonbuttondown)](rrate-set-timeonbuttondown) | Records timestamps for taps on button down rather than on button up; default is false |
+| [(rrate-set-timeonbuttondown onbuttondown?)](rrate-set-timeonbuttondown) | Records timestamps for taps on button down rather than on button up; default is false |
