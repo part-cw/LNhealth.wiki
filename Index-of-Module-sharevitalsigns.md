@@ -16,6 +16,8 @@ Module for sharing vital signs such as heart rate, respiratory rate, SpO2, or te
 | [(svs-add-extras svs_state)](svs-add-extras) | Requester | Add extras to be sent to provider |
 | [(svs-get-extras)](svs-get-extras) | Provider | Get extras sent by requester; returns a table |
 
+### Constants
+
 `svs_sign` is always one of the following defined constants:
 
 | SVS Sign | Vital |
@@ -28,7 +30,7 @@ Module for sharing vital signs such as heart rate, respiratory rate, SpO2, or te
 | `VITALSIGN_RRTAPS` | RRate tap times as a string |
 | `VITALSIGN_RRATE` | RRate full data (RR & RRTAPS) |
 
-The values that can be retrieved from the table returned by `(svs-get-extras)` are always one of the following extras:
+The values that can be retrieved from the table returned by `(svs-get-extras)` are always mapped from one of the following keys:
 
 | `table-ref` key | Extra |
 |-----------------|-------|
