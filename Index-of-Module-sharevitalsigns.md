@@ -34,7 +34,7 @@ The values that can be retrieved from the table returned by `(svs-get-extras)` a
 
 | `table-ref` key | Extra |
 |-----------------|-------|
-| 'state | The state in which the provider should start (see below) |
+| `'state` | The state in which the provider should start (see below) |
 
 `svs_state` and `(table-ref (svs-get-extras) 'state)` are always one of the following defined constants:
 
