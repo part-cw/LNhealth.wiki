@@ -14,7 +14,7 @@ Module for sharing vital signs such as heart rate, respiratory rate, SpO2, or te
 | [(svs-request-vitalsign svs_sign)](svs-request-vitalsign) | Requester | Send an intent to request a given vital sign |
 | [(svs-retrieve-vitalsign svs_sign)](svs-retrieve-vitalsign) | Requester | Retrieve requested vital sign |
 | [(svs-add-extras svs_state)](svs-add-extras) | Requester | Add extras to be sent to provider |
-| [(svs-get-extras)](svs-get-extras) | Provider | Get extras sent by requester |
+| [(svs-get-extras)](svs-get-extras) | Provider | Get extras sent by requester; returns a table |
 
 `svs_sign` is always one of the following defined constants:
 
@@ -25,6 +25,21 @@ Module for sharing vital signs such as heart rate, respiratory rate, SpO2, or te
 | `VITALSIGN_SPO2` | SpO2 (peripheral blood oxygen saturation) |
 | `VITALSIGN_TEMP` | Body temperature |
 | `VITALSIGN_PO` | Pulse oximetry (heart rate & SpO2) |
+| `VITALSIGN_RRTAPS` | RRate tap times as a string |
+| `VITALSIGN_RRATE` | RRate full data (RR & RRTAPS) |
+
+The values that can be retrieved from the table returned by `(svs-get-extras)` are always one of the following extras:
+
+| `table-ref` key | Extra |
+|-----------------|-------|
+| 'state | The state in which the provider should start (see below) |
+
+`svs_state` and `(table-ref (svs-get-extras) 'state)` are always one of the following defined constants:
+
+| SVS State | Description |
+|-----------|-------------|
+| `VITALSIGN_STATE_NEW` | Tells the provider to start up in its initial state, discarding any previous measurements. |
+| `VITALSIGN_STATE_RESUME` | Tells the provider to resume its most recent state, showing the previous measurement. |
 
 ### Example workflow:
 0. Optionally, the requester adds an extra it wants to send; for instance, `(svs-add-extra VITALSIGN_STATE_NEW)` indicates the requester wants the provider to open up in a newly-initialized state.
