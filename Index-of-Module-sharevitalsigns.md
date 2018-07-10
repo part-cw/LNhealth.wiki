@@ -46,7 +46,7 @@ The values that can be retrieved from the table returned by `(svs-get-extras)` a
 
 ### Example workflow:
 #### Requester actions
-1. *Optional:* The requester adds an extra it wants to send; for instance, `(svs-add-extra VITALSIGN_STATE_NEW)` indicates the requester wants the provider to open up in a newly-initialized state.
+1. *Optional:* The requester adds an extra it wants to send; for instance, `(svs-add-extras VITALSIGN_STATE_NEW)` indicates the requester wants the provider to open up in a newly-initialized state.
 2. The requester states the vital sign it wishes to obtain by calling `(svs-request-vitalsign VITALSIGN_RR)` (in this example, it wants a respiratory rate).
 3. The requester periodically polls `(svs-retrieve-vitalsign VITALSIGN_RR)` to see if the respiratory rate has been provided yet.
 
