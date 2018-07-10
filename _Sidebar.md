@@ -7,3 +7,4 @@
 ### [[Modules|Modules]] ###
 + [[rrate|Index-of-Module-rrate]]
 + [[sharevitalsigns|Index-of-Module-sharevitalsigns]]
+   - [[sharevitalsigns for iOS|Index-of-Submodule-sharevitalsigns-ios]]
