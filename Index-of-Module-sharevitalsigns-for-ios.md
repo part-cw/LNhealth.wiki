@@ -1,5 +1,7 @@
 # ShareVitalSigns Usage on iOS
 
+As of commit [2a86238](https://github.com/part-cw/LNhealth/commit/2a86238c291f5534dce2425dd16aa063d2ab11f5), the functions in the `sharevitalsigns` module have been implemented for iOS 4.2+; a conscious decision was made to support older devices, and so some features used may currently be deprecated. The functionality is implemented by using custom URL schemes to open apps and UIPasteboard to share data. For LambdaNative apps, only `IOS_xml_additions` files need to be added to begin using the `svs-*` Scheme functions.
+
 ## `Info.plist` Properties
 In order for the requester app to open the provider and for the provider app to return to the requester app, they need to have registered URL schemata specific to ShareVitalSigns.
 
