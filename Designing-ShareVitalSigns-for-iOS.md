@@ -1,6 +1,6 @@
 _For usage notes, see the wiki page on [SVS for iOS](https://github.com/part-cw/LNhealth/wiki/Index-of-Module-sharevitalsigns-for-ios)._
 
-# Index
+### Contents
 * [A Primer on ShareVitalSigns](#a-primer-on-sharevitalsigns)
 * [Data Sharing on iOS](#data-sharing-on-ios)
 * [Implementation Details](#implementation-details)
