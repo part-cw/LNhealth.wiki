@@ -80,22 +80,22 @@ For instance, the RRate app can provide just RR, just RRTAPS, or both as RRATE, 
 ```
 
 ## Implementation Details
-The way the vital signs are shared between iOS apps roughly follows [this](http://www.enharmonichq.com/sharing-data-locally-between-ios-apps/) tutorial. The following describes what happens in the background of the [example workflow](Index-of-Module-sharevitalsigns#example-workflow). This assumes that both the requester and provider apps are LambdaNative apps.
+The way the vital signs are shared between iOS apps roughly follows [this](http://www.enharmonichq.com/sharing-data-locally-between-ios-apps/) tutorial. The following describes what happens in the background of the [example workflow](Index-of-Module-sharevitalsigns#example-workflow). This assumes that both the requester and provider apps are LambdaNative apps. See [Designing ShareVitalSigns for iOS](https://github.com/part-cw/LNhealth/wiki/Designing-ShareVitalSigns-for-iOS) for a more in-depth discussion.
 
 ### Requester actions
 1. `svs-add-extras`: The state is saved in a local variable.
-2. `svs-request-vitalsign`: A `UIPasteboard` is created with the name `svsPasteboard`. The sign and state are inserted into the pasteboard as `key:value` strings. For instance, if we request sign 1 with state 2, the pasteboard will contain the strings `"sign:1"` and `"state:2"`. Finally, we open the appropriate custom URL scheme to open the provider app. In this example, sign 1 is heart rate, so it will open the URL `"svs-hr://"`.
-3. `svs-retrieve-vitalsign(-string)`: The `UIPasteboard` is searched for the sign asked for, which would be in the pasteboard as a `sign exponent:vital` string. Note that for vital sign codes that are combinations of other vital signs, it will return the vital with the larger code. For example, if we ask for sign `RRATE`, we expect the pasteboard to contain the strings `"1:[rrate in breaths/min as a integer]"` and `"6:[rrate taps as a string]"` (since `RR` = 2^1 and `RRTAPS` = 2^6), and we will get back `[rrate in breaths/min as a integer]`. It is entirely up to the requester app to remember to also poll for sign `RR`.
+2. `svs-request-vitalsign`: A `UIPasteboard` is created with the name `svsPasteboard`. The sign and state are inserted into the pasteboard as a dictionary of key-value pairs. For instance, if we request sign 1 with state 2, the pasteboard will contain the entries `sign: 1` and `state: 2`. Finally, we open the appropriate custom URL scheme to open the provider app. In this example, sign 1 is heart rate, so it will open the URL `"svs-hr://"`.
+3. `svs-retrieve-vitalsign(-string)`: The vital sign value is retrieved from the dictionary stored in `UIPasteboard` under the entry `sign exponent: vital`. Note that for vital sign codes that are combinations of other vital signs, it will return the vital with the larger code. For example, if we ask for sign `RRATE`, we expect the pasteboard dictionary to contain the entries `1: [rrate in breaths/min as a integer]` and `6: [rrate taps as a string]` (since `RR` = 2^1 and `RRTAPS` = 2^6), and we will get back `[rrate in breaths/min as a integer]`. It is entirely up to the requester app to also poll for sign `RR`.
 
 ### Provider actions
 0. When the provider app's associated URL scheme is opened, it will call:
-   1. `application:didFinishLaunchingWithOptions:` if the app is newly launched, which first saves the bundle ID in a local variable (as can be seen from the `IOS_launcherappdelegate_didfinishlaunching` file), then calls the `EVENT_INIT` function on the Scheme side; then
+   1. `application:didFinishLaunchingWithOptions:` if the app is newly launched, which first saves the bundle ID in a local variable (as can be seen from the `IOS_launcherappdelegate_didfinishlaunching` file), then send the `EVENT_INIT` event to the Scheme side; then
    2. `application:openURL:sourceApplication:annotation:`, which also saves the bundle ID (as can be seen from the `IOS_launcherappdelegate_additions` file); and finally
-   3. `applicationDidBecomeActive:`, which calls the `EVENT_RESUME` function on the Scheme side.
-1. `svs-register-vitalsign`: The `UIPasteboard` is retrieved, along with the sign and state, saved in local variables.
+   3. `applicationDidBecomeActive:`, which sends the `EVENT_RESUME` event to the Scheme side.
+1. `svs-register-vitalsign`: The sign and state are retrieved from the `UIPasteboard` dictionary and saved in local variables, and checked against the registered sign.
 2. `svs-get-vitalsign` and `svs-get-extras`: The saved sign and state respectively will be returned.
 3. `svs-pass-vitalsign`: The vital sign value will be saved under the base-2 logarithm of its sign. For instance, a measured heart rate of 70 beats/min will be saved at index `lg(1) = 0` and an oxygen saturation of of 99% will be saved at index `lg(4) = 2`.
-4. `svs-finish`: The vital signs passed in will be inserted into the pasteboard as `sign exponent:vital` strings. For the above examples, the strings `"0:70"` and `"2:99"` will be inserted.
+4. `svs-finish`: The vital signs passed in will be inserted into the pasteboard as a dictionary of `sign exponent: vital` entries. For the above examples, the entries `0: 70` and `2: 99` will be inserted.
 
 ## Using ShareVitalSigns in non-LambdaNative Apps
 I don't recommend this because it hasn't been tested. However, adding the contents of [`IOS_objc_additions`](../blob/master/modules/sharevitalsigns/IOS_objc_additions) to your app _should_ work as outlined below.
