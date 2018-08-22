@@ -67,14 +67,12 @@ The requester's sign and state and the provider's success code are stored under 
 
 Again, as with SVS on Android, the requester app will need to repeatedly poll for the vital sign by calling the retrieval function, which returns different values depending on the presence and value of the success code and the vital sign.
 
-```
-| Success code? | Code | Vital sign? | Return value     |
-|===============|======|=============|==================|
-| No            | _    | _           |   0   or `""`    | (in progress)
-| Yes           | 0    | _           |  -1   or `NULL`  | (invalid)
-| Yes           | 1    | No          |  -1   or `NULL`  | (invalid)
-| Yes           | 1    | Yes         | `int` or `char*` | (vital sign)
-```
+| Success code? | Code | Vital sign? | Return value     | Meaning
+|---------------|------|-------------|------------------|-------------|
+| No            | _    | _           |   0   or `""`    | in progress
+| Yes           | 0    | _           |  -1   or `NULL`  | invalid
+| Yes           | 1    | No          |  -1   or `NULL`  | invalid
+| Yes           | 1    | Yes         | `int` or `char*` | vital sign
 
 Note that although the vital sign quality measure is stored along with the vital sign value, there is no interface for retrieving these values in Scheme.
 
