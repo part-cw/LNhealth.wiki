@@ -114,7 +114,7 @@ In a `appDelegate.m` file:
 #import <Foundation/Foundation.h>
 #import "appDelegate.h"
 
-// contents of IOS_objc_additions can go here or be imported
+// contents of IOS_objc_additions will go here
 
 @implementation AppDelegate
 
