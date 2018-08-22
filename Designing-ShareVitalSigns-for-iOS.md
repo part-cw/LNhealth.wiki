@@ -1,5 +1,17 @@
 _For usage notes, see the wiki page on [SVS for iOS](https://github.com/part-cw/LNhealth/wiki/Index-of-Module-sharevitalsigns-for-ios)._
 
+# Index
+* [A Primer on ShareVitalSigns](#a-primer-on-sharevitalsigns)
+* [Data Sharing on iOS](#data-sharing-on-ios)
+* [Implementation Details](#implementation-details)
+  * [Vital Sign Codes](#vital-sign-codes)
+  * [Data in the Pasteboard](#data-in-the-pasteboard)
+  * [Alert Dialogs](#alert-dialogs)
+  * [Bundle ID](#bundle-id)
+* [Expanding ShareVitalSigns](#expanding-sharevitalsigns)
+* [Possible Improvements](#possible-improvements)
+* [Resources](#resources)
+
 # A Primer on ShareVitalSigns
 ShareVitalSigns is a method for transmitting vital sign data between [LambdaNative](https://github.com/part-cw/lambdanative) apps on Android and consists of a [`sharevitalsigns`](https://github.com/part-cw/LNhealth/tree/master/modules/sharevitalsigns) LambdaNative module and an [Android `.jar` library](https://github.com/part-cw/sharevitalsigns) containing a single `ShareVitalSigns` class containing methods to extract, store, and transmit the data. The workflow from a high-level Android perspective is as follows:
 
