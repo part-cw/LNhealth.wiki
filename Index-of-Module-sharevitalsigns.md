@@ -7,7 +7,7 @@ Module for sharing vital signs such as heart rate, respiratory rate, SpO2, or te
 | Function | Used by vital sign: | Short Description |
 |----------|---------|-------------------|
 | [(svs-pass-vitalsign value quality vital)](svs-pass-vitalsign) | Provider | Send a result of measured vital sign to the android runtime so it can be shared to other apps |
-| [(svs-confirmationdialog msg ok cancel)](svs-confirmationdialog) | Provider | Open a dialog window to end measurement send vital sign and close app (only available on Android) |
+| [(svs-confirmationdialog msg ok cancel)](svs-confirmationdialog) | Provider | Open a dialog window to end measurement send vital sign and close app |
 | [(svs-finish)](svs-finish) | Provider | Send vital sign and close app |
 | [(svs-cancel)](svs-cancel) | Provider | Cancel measurement and return to requester |
 | [(svs-get-vitalsign)](svs-get-vitalsign) | Provider | Ask for vital sign requested |
@@ -61,4 +61,4 @@ The optional parameters in `(svs-add-extras)` must be preceded by one of the fol
 3. When the provider has obtained a measurement of the respiratory rate, it passes the value along by calling `(svs-pass-vitalsign 16 90 VITALSIGN_RR)`, where in this example it is passing a respiratory rate of 16 breaths per minute with a confidence of 90%.
 4. The provider finalizes sending the vital sign and closes the app by calling `(svs-finish)`.
    * Alternatively, the provider can cancel the measurement and return to the requester by calling `(svs-cancel)`.
-   * Alternatively, the provider can open a confirmation dialog box by calling `(svs-confirmationdialog "Measure finished. Send data?" "OK" "Cancel")`, which will call the equivalent of `svs-finish` if OK is pressed. Note that this is an Android dialog box.
+   * Alternatively, the provider can open a confirmation dialog box by calling `(svs-confirmationdialog "Measure finished. Send data?" "OK" "Cancel")`, which will call the equivalent of `svs-finish` if OK is pressed. Note that these are native Android and iOS dialog/alert boxes.
