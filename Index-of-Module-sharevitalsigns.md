@@ -7,29 +7,33 @@ Module for sharing vital signs such as heart rate, respiratory rate, SpO2, or te
 | Function | Used by vital sign: | Short Description |
 |----------|---------|-------------------|
 | [(svs-pass-vitalsign value quality vital)](svs-pass-vitalsign) | Provider | Send a result of measured vital sign to the android runtime so it can be shared to other apps |
-| [(svs-confirmationdialog msg ok cancel)](svs-confirmationdialog) | Provider | Open a dialog window to end measurement send vital sign and close app |
+| [(svs-confirmationdialog msg ok cancel)](svs-confirmationdialog) | Provider | Open a dialog window to end measurement send vital sign and close app (only available on Android) |
 | [(svs-finish)](svs-finish) | Provider | Send vital sign and close app |
 | [(svs-cancel)](svs-cancel) | Provider | Cancel measurement and return to requester |
 | [(svs-get-vitalsign)](svs-get-vitalsign) | Provider | Ask for vital sign requested |
 | [(svs-get-extras)](svs-get-extras) | Provider | Get extras sent by requester; returns a table |
 | [(svs-register-vitalsign svs_sign)](svs-register-vitalsign) | Provider | Register a provided vital sign that we can export |
 | [(svs-request-vitalsign svs_sign)](svs-request-vitalsign) | Requester | Send an intent to request a given vital sign |
-| [(svs-retrieve-vitalsign svs_sign)](svs-retrieve-vitalsign) | Requester | Retrieve requested vital sign |
+| [(svs-retrieve-vitalsign svs_sign)](svs-retrieve-vitalsign) | Requester | Retrieve requested integral vital sign |
+| [(svs-retrieve-vitalsign-string svs_sign)](svs-retrieve-vitalsign) | Requester | Retrieve requested string vital sign |
 | [(svs-add-extras svs_state)](svs-add-extras) | Requester | Add extras to be sent to provider |
 
 ### Constants
 
 `svs_sign` is always one of the following defined constants:
 
-| SVS Sign | Vital |
-|----------|-------|
-| `VITALSIGN_HR` | Heart rate |
-| `VITALSIGN_RR` | Respiratory rate |
-| `VITALSIGN_SPO2` | SpO2 (peripheral blood oxygen saturation) |
-| `VITALSIGN_TEMP` | Body temperature |
-| `VITALSIGN_PO` | Pulse oximetry (heart rate & SpO2) |
-| `VITALSIGN_RRTAPS` | RRate tap times as a string |
-| `VITALSIGN_RRATE` | RRate full data (RR & RRTAPS) |
+| SVS Sign           | Value | Vital |
+|--------------------|-------|-------|
+| `VITALSIGN_HR`     | 1     | Heart rate |
+| `VITALSIGN_RR`     | 2     | Respiratory rate |
+| `VITALSIGN_SPO2`   | 4     | SpO2 (peripheral blood oxygen saturation) |
+| `VITALSIGN_PO`     | 5     | Pulse oximetry (heart rate & SpO2) |
+| `VITALSIGN_TEMP`   | 8     | Body temperature |
+| `VITALSIGN_BPSYS`  | 16    | Blood pressure (systolic) |
+| `VITALSIGN_BPDIA`  | 32    | Blood pressure (diastolic) |
+| `VITALSIGN_BP`     | 48    | Blood pressure (systolic & diastolic) |
+| `VITALSIGN_RRTAPS` | 64    | RRate tap times as a string |
+| `VITALSIGN_RRATE`  | 66    | RRate full data (RR & RRTAPS) |
 
 The values that can be retrieved from the table returned by `(svs-get-extras)` are always mapped from one of the following keys:
 
@@ -39,10 +43,10 @@ The values that can be retrieved from the table returned by `(svs-get-extras)` a
 
 `svs_state` and `(table-ref (svs-get-extras) 'state)` are always one of the following defined constants:
 
-| SVS State | Description |
-|-----------|-------------|
-| `VITALSIGN_STATE_NEW` | Tells the provider to start up in its initial state, discarding any previous measurements. |
-| `VITALSIGN_STATE_RESUME` | Tells the provider to resume its most recent state, showing the previous measurement. |
+| SVS State | Value | Description |
+|-----------|-------|-------------|
+| `VITALSIGN_STATE_NEW`    | 1 | Tells the provider to start up in its initial state, discarding any previous measurements. |
+| `VITALSIGN_STATE_RESUME` | 2 | Tells the provider to resume its most recent state, showing the previous measurement. |
 
 ### Example workflow:
 #### Requester actions
