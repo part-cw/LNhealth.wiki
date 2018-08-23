@@ -16,7 +16,7 @@ Module for sharing vital signs such as heart rate, respiratory rate, SpO2, or te
 | [(svs-request-vitalsign svs_sign)](svs-request-vitalsign) | Requester | Send an intent to request a given vital sign |
 | [(svs-retrieve-vitalsign svs_sign)](svs-retrieve-vitalsign) | Requester | Retrieve requested integral vital sign |
 | [(svs-retrieve-vitalsign-string svs_sign)](svs-retrieve-vitalsign) | Requester | Retrieve requested string vital sign |
-| [(svs-add-extras svs_state)](svs-add-extras) | Requester | Add extras to be sent to provider |
+| [(svs-add-extras . xargs)](svs-add-extras) | Requester | Add extras to be sent to provider as optional parameters. |
 
 ### Constants
 
@@ -35,13 +35,13 @@ Module for sharing vital signs such as heart rate, respiratory rate, SpO2, or te
 | `VITALSIGN_RRTAPS` | 64    | RRate tap times as a string |
 | `VITALSIGN_RRATE`  | 66    | RRate full data (RR & RRTAPS) |
 
-The values that can be retrieved from the table returned by `(svs-get-extras)` are always mapped from one of the following keys:
+The optional parameters in `(svs-add-extras)` must be preceded by one of the following keys, and the values that can be retrieved from the table returned by `(svs-get-extras)` are always mapped from one of the following keys:
 
-| `table-ref` key | Extra |
-|-----------------|-------|
+| Key | Extra |
+|-----|-------|
 | `'state` | The state in which the provider should start (see below) |
 
-`svs_state` and `(table-ref (svs-get-extras) 'state)` are always one of the following defined constants:
+`svs_state` in `(svs-add-extras 'state svs_state)` and `(table-ref (svs-get-extras) 'state)` must be one of the following defined constants:
 
 | SVS State | Value | Description |
 |-----------|-------|-------------|
