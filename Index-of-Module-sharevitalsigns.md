@@ -15,7 +15,8 @@ Module for sharing vital signs such as heart rate, respiratory rate, SpO2, or te
 | [(svs-register-vitalsign svs_sign)](svs-register-vitalsign) | Provider | Register a provided vital sign that we can export |
 | [(svs-request-vitalsign svs_sign)](svs-request-vitalsign) | Requester | Send an intent to request a given vital sign |
 | [(svs-retrieve-vitalsign svs_sign)](svs-retrieve-vitalsign) | Requester | Retrieve requested integral vital sign |
-| [(svs-retrieve-vitalsign-string svs_sign)](svs-retrieve-vitalsign) | Requester | Retrieve requested string vital sign |
+| [(svs-retrieve-vitalsign-string svs_sign)](svs-retrieve-vitalsign-string) | Requester | Retrieve requested string vital sign |
+| [(svs-retrieve-vitalsign-quality svs_sign)](svs-retrieve-vitalsign-quality) | Requester | Retrieve quality measure or confidence value of requested vital sign. |
 | [(svs-add-extras . xargs)](svs-add-extras) | Requester | Add extras to be sent to provider as optional parameters. |
 
 ### Constants
