@@ -76,8 +76,6 @@ Again, as with SVS on Android, the requester app will need to repeatedly poll fo
 | Yes           | 1    | No          |  -1   or `NULL`  | invalid
 | Yes           | 1    | Yes         | `int` or `char*` | vital sign
 
-Note that although the vital sign quality measure is stored along with the vital sign value, there is no interface for retrieving these values in Scheme.
-
 ## Alert Dialogs
 In SVS for Android, there are two scenarios in which a toast message is triggered: when an Intent fails to open due to a missing provider app, and when a provider app does not provide all of the requested vital signs. Since iOS has no toast messages, alerts are used in its place. In the first error case, we remain in the requester app, but in the second case, the provider app has been opened, so we need to automatically return to the requester app after the user closes the alert by opening the provider's URL, as described in the next section. This is done by assigning a `UIAlertViewDelegate` that calls the appropriate callback.
 
