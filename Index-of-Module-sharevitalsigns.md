@@ -12,12 +12,11 @@ Module for sharing vital signs such as heart rate, respiratory rate, SpO2, or te
 | [(svs-cancel)](svs-cancel) | Provider | Cancel measurement and return to requester |
 | [(svs-get-vitalsign)](svs-get-vitalsign) | Provider | Ask for vital sign requested |
 | [(svs-get-extras)](svs-get-extras) | Provider | Get extras sent by requester; returns a table |
-| [(svs-register-vitalsign svs_sign)](svs-register-vitalsign) | Provider | Register a provided vital sign that we can export |
-| [(svs-request-vitalsign svs_sign)](svs-request-vitalsign) | Requester | Send an intent to request a given vital sign |
+| [(svs-register-vitalsign svs_sign)](svs-register-vitalsign) | Provider | Register a vital sign that can be provided |
+| [(svs-request-vitalsign svs_sign . xargs)](svs-request-vitalsign) | Requester | Send an intent to request a given vital sign; `xargs` are extras sent as optional parameters marked by symbols |
 | [(svs-retrieve-vitalsign svs_sign)](svs-retrieve-vitalsign) | Requester | Retrieve requested integral vital sign |
 | [(svs-retrieve-vitalsign-string svs_sign)](svs-retrieve-vitalsign-string) | Requester | Retrieve requested string vital sign |
 | [(svs-retrieve-vitalsign-quality svs_sign)](svs-retrieve-vitalsign-quality) | Requester | Retrieve quality measure or confidence value of requested vital sign. |
-| [(svs-add-extras . xargs)](svs-add-extras) | Requester | Add extras to be sent to provider as optional parameters. |
 
 ### Constants
 
@@ -36,13 +35,13 @@ Module for sharing vital signs such as heart rate, respiratory rate, SpO2, or te
 | `VITALSIGN_RRTAPS` | 64    | RRate tap times as a string |
 | `VITALSIGN_RRATE`  | 66    | RRate full data (RR & RRTAPS) |
 
-The optional parameters in `(svs-add-extras)` must be preceded by one of the following keys, and the values that can be retrieved from the table returned by `(svs-get-extras)` are always mapped from one of the following keys:
+The optional parameters in `(svs-request-vitalsign sign . xargs)` must be preceded by one of the following keys, and the values that can be retrieved from the table returned by `(svs-get-extras)` are always mapped from one of the following keys:
 
 | Key | Extra |
 |-----|-------|
 | `'state` | The state in which the provider should start (see below) |
 
-`svs_state` in `(svs-add-extras 'state svs_state)` and `(table-ref (svs-get-extras) 'state)` must be one of the following defined constants:
+`svs_state` in `(svs-request-vitalsign sign 'state svs_state)` and the value of `(table-ref (svs-get-extras) 'state)` must be one of the following defined constants:
 
 | SVS State | Value | Description |
 |-----------|-------|-------------|
@@ -51,9 +50,8 @@ The optional parameters in `(svs-add-extras)` must be preceded by one of the fol
 
 ### Example workflow:
 #### Requester actions
-1. *Optional:* The requester adds an extra it wants to send; for instance, `(svs-add-extras 'state VITALSIGN_STATE_NEW)` indicates the requester wants the provider to open up in a newly-initialized state.
-2. The requester states the vital sign it wishes to obtain by calling `(svs-request-vitalsign VITALSIGN_RR)` (in this example, it wants a respiratory rate).
-3. The requester periodically polls `(svs-retrieve-vitalsign VITALSIGN_RR)` to see if the respiratory rate has been provided yet.
+1. The requester states the vital sign it wishes to obtain and adds any extras by calling `(svs-request-vitalsign VITALSIGN_RR 'state VITALSIGN_STATE_NEW)` (in this example, it wants a respiratory rate, and it wants the provider to open up in a newly-initialized state).
+2. The requester periodically polls `(svs-retrieve-vitalsign VITALSIGN_RR)` to see if the respiratory rate has been provided yet.
 
 #### Provider actions
 1. The provider states that it can provide a respiratory rate by calling `(svs-register-vitalsign VITALSIGN_RR)`.
