@@ -49,6 +49,7 @@ The optional parameters in `(svs-request-vitalsign sign . xargs)` must be preced
 | `VITALSIGN_STATE_RESUME` | 2 | Tells the provider to resume its most recent state, showing the previous measurement. |
 
 ### Example workflow:
+![](images/sharevitalsigns_example_workflow.png)
 #### Requester actions
 1. The requester states the vital sign it wishes to obtain and adds any extras by calling `(svs-request-vitalsign VITALSIGN_RR 'state VITALSIGN_STATE_NEW)` (in this example, it wants a respiratory rate, and it wants the provider to open up in a newly-initialized state).
 2. The requester periodically polls `(svs-retrieve-vitalsign VITALSIGN_RR)` to see if the respiratory rate has been provided yet.
