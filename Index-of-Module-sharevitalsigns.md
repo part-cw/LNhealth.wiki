@@ -61,3 +61,81 @@ The optional parameters in `(svs-request-vitalsign sign . xargs)` must be preced
 4. The provider finalizes sending the vital sign and closes the app by calling `(svs-finish)`.
    * Alternatively, the provider can cancel the measurement and return to the requester by calling `(svs-cancel)`.
    * Alternatively, the provider can open a confirmation dialog box by calling `(svs-confirmationdialog "Measure finished. Send data?" "OK" "Cancel")`, which will call the equivalent of `svs-finish` if OK is pressed. Note that these are native Android and iOS dialog/alert boxes.
+
+<!--
+The sequence diagramme was made using https://sequencediagram.org/ with the following source:
+```
+fontfamily Georgia
+title Example ShareVitalSign Workflow
+participantspacing equal
+participant Requester
+participant rSVS
+participant pSVS
+participant Provider
+fontfamily monospace
+
+#Requester-#tomato>rSVS:(svs-add-extras 'state svs-state)
+#parallel
+#note left of Requester#tomato:1.
+#Requester<#tomato--rSVS:
+#parallel off
+
+entryspacing 2
+Requester-#sandybrown>rSVS:(svs-request-vitalsign\n  svs-sign 'state svs-state)
+entryspacing 1
+parallel
+rSVS->pSVS:startActivityForResult(Intent) / \nopenURL() with UIPasteboard
+note left of Requester#sandybrown:1.
+parallel off
+Requester<#sandybrown--rSVS:
+
+fontfamily Georgia
+pSVS->>Provider:launch app
+fontfamily monospace
+
+parallel
+entryspacing 2
+Provider-#lightgreen>pSVS:(svs-register-vital-sign svs-sign)
+fontfamily Georgia
+note over Requester,rSVS:Requester continually polls for vital sign data 
+fontfamily monospace
+parallel off
+parallel
+
+entryspacing 1
+note right of Provider#lightgreen:1.
+pSVS--#lightgreen>Provider:
+parallel off
+
+entryspacing 2
+Provider-#mediumturquoise>pSVS:(svs-get-vitalsign) or \n(svs-get-extras)
+entryspacing 1
+parallel
+note right of Provider#mediumturquoise:2.
+pSVS--#mediumturquoise>Provider:svs-sign or table with svs-state
+parallel off
+
+entryspacing 2
+Provider-#lightskyblue>pSVS:(svs-pass-vitalsign \n  value quality svs-sign)
+entryspacing 1
+parallel
+note right of Provider#lightskyblue:3.
+pSVS--#lightskyblue>Provider:
+parallel off
+
+entryspacing 2
+Provider-#royalblue>pSVS:(svs-finish), (svs-cancel), or \n(svs-confirmationdialog msg ok no)
+entryspacing 1
+parallel
+note right of Provider#royalblue:4.
+pSVS->rSVS: setResult(Intent) and finish() / \nopenURL() with UIPasteboard
+parallel off
+pSVS--#royalblue>Provider:
+
+Requester-#plum>rSVS:(svs-retrieve-vitalsign\n  [-string, -quality] svs-sign)
+parallel
+note left of Requester#plum:2.
+rSVS--#plum>Requester:value (int or string) or quality
+parallel off
+```
+-->
