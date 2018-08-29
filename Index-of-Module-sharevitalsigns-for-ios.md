@@ -62,6 +62,8 @@ In the provider app's `IOS_xml_additions` or `Info.plist` file, add the followin
 | `svs-bp`     | Blood pressure (BPSYS & BPDIA) |
 | `svs-po`     | Pulse oximetry (SPO2 & HR)     |
 | `svs-rrate`  | Respiratory rate (RR & RRTAPS) |
+| `svs-pofiles`| Pulse oximetry files           |
+| `svs-powithfiles` | Pulse oximetry (POFILES & SPO2 & HR) |
 
 For instance, the RRate app can provide just RR, just RRTAPS, or both as RRATE, so its URL schemata are as follows:
 
