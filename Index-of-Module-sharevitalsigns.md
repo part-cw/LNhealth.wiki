@@ -34,6 +34,8 @@ Module for sharing vital signs such as heart rate, respiratory rate, SpO2, or te
 | `VITALSIGN_BP`     | 48    | Blood pressure (systolic & diastolic) |
 | `VITALSIGN_RRTAPS` | 64    | RRate tap times as a string |
 | `VITALSIGN_RRATE`  | 66    | RRate full data (RR & RRTAPS) |
+| `VITALSIGN_POFILES`| 128   | Path to PO files |
+| `VITALSIGN_POWITHFILES` | 133 | Pulse oximetry (heart rate & SpO2 & PO files) |
 
 The optional parameters in `(svs-request-vitalsign sign . xargs)` must be preceded by one of the following keys, and the values that can be retrieved from the table returned by `(svs-get-extras)` are always mapped from one of the following keys:
 
