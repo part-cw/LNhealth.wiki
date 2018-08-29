@@ -67,14 +67,14 @@ NSDictionary *dictionary = [NSKeyedUnarchiver unarchiveObjectWithData:board.item
 
 The requester's sign and state and the provider's success code are stored under the keys `sign`, `state`, and `success`, respectively, while vital sign values and quality measures are stored under the keys `<sign-exp>` and `<sign-exp>-qual`, respectively, where `<sign-exp>` is the integral unbiased binary exponent of the vital sign code calculated using `ilogb`. Although there's no need to store vital signs indexed by their binary exponent because we're using a dictionary as our primary data structure and not a fixed-size array, this facilitates vital sign retrieval for combined vital signs, since for instance `RRATE == RR | RRTAPS == 66` and `RRTAPS == 64` will both resolve to the index `6` and retrieve the `RRTAPS` vital sign value.
 
-Again, as with SVS on Android, the requester app will need to repeatedly poll for the vital sign by calling the retrieval function, which returns different values depending on the presence and value of the success code and the vital sign.
+Again, as with SVS on Android, the requester app will need to repeatedly poll for the vital sign by calling the retrieval functions `retrieveVitalSign` and `retrieveVitalSignString`, which returns different values depending on the presence and value of the success code and the vital sign.
 
-| Success code? | Code | Vital sign? | Return value     | Meaning
-|---------------|------|-------------|------------------|-------------|
-| No            | _    | _           |   0   or `""`    | in progress
-| Yes           | 0    | _           |  -1   or `NULL`  | invalid
-| Yes           | 1    | No          |  -1   or `NULL`  | invalid
-| Yes           | 1    | Yes         | `int` or `char*` | vital sign
+| Success code | Vital sign   | Return value     | Scenario                          |
+|--------------|--------------|------------------|-----------------------------------|
+| None present | _            |   0   or `""`    | in progress                       |
+| 0            | _            |  -1   or `NULL`  | cancelled by provider             |
+| 1            | None present |  -1   or `NULL`  | incorrect vital sign requested    |
+| 1            | Present      | `int` or `char*` | vital sign successfully retrieved |
 
 ## Alert Dialogs
 In SVS for Android, there are two scenarios in which a toast message is triggered: when an Intent fails to open due to a missing provider app, and when a provider app does not provide all of the requested vital signs. Since iOS has no toast messages, alerts are used in its place. In the first error case, we remain in the requester app, but in the second case, the provider app has been opened, so we need to automatically return to the requester app after the user closes the alert by opening the provider's URL, as described in the next section. This is done by assigning a `UIAlertViewDelegate` that calls the appropriate callback.
