@@ -6,17 +6,17 @@ Module for sharing vital signs such as heart rate, respiratory rate, SpO2, or te
 
 | Function | Used by vital sign: | Short Description |
 |----------|---------|-------------------|
-| [(svs-pass-vitalsign value quality vital)](svs-pass-vitalsign) | Provider | Send a result of measured vital sign to the android runtime so it can be shared to other apps |
-| [(svs-confirmationdialog msg ok cancel)](svs-confirmationdialog) | Provider | Open a dialog window to end measurement send vital sign and close app |
-| [(svs-finish)](svs-finish) | Provider | Send vital sign and close app |
-| [(svs-cancel)](svs-cancel) | Provider | Cancel measurement and return to requester |
-| [(svs-get-vitalsign)](svs-get-vitalsign) | Provider | Ask for vital sign requested |
-| [(svs-get-extras)](svs-get-extras) | Provider | Get extras sent by requester; returns a table |
-| [(svs-register-vitalsign svs_sign)](svs-register-vitalsign) | Provider | Register a vital sign that can be provided |
-| [(svs-request-vitalsign svs_sign . xargs)](svs-request-vitalsign) | Requester | Send an intent to request a given vital sign; `xargs` are extras sent as optional parameters marked by symbols |
-| [(svs-retrieve-vitalsign svs_sign)](svs-retrieve-vitalsign) | Requester | Retrieve requested integral vital sign |
-| [(svs-retrieve-vitalsign-string svs_sign)](svs-retrieve-vitalsign-string) | Requester | Retrieve requested string vital sign |
-| [(svs-retrieve-vitalsign-quality svs_sign)](svs-retrieve-vitalsign-quality) | Requester | Retrieve quality measure or confidence value of requested vital sign. |
+| (svs-pass-vitalsign value quality vital) | Provider | Send a result of measured vital sign to the android runtime so it can be shared to other apps |
+| (svs-confirmationdialog msg ok cancel) | Provider | Open a dialog window to end measurement send vital sign and close app |
+| (svs-finish) | Provider | Send vital sign and close app |
+| (svs-cancel) | Provider | Cancel measurement and return to requester |
+| (svs-get-vitalsign) | Provider | Ask for vital sign requested |
+| (svs-get-extras) | Provider | Get extras sent by requester; returns a table |
+| (svs-register-vitalsign svs_sign) | Provider | Register a vital sign that can be provided |
+| (svs-request-vitalsign svs_sign . xargs) | Requester | Send an intent to request a given vital sign; `xargs` are extras sent as optional parameters marked by symbols |
+| (svs-retrieve-vitalsign svs_sign) | Requester | Retrieve requested integral vital sign |
+| (svs-retrieve-vitalsign-string svs_sign) | Requester | Retrieve requested string vital sign |
+| (svs-retrieve-vitalsign-quality svs_sign) | Requester | Retrieve quality measure or confidence value of requested vital sign. |
 
 ### Constants
 
