@@ -8,9 +8,9 @@ You will need a REDCap project with an instrument with exactly the following tex
 
 | Field | Description |
 |-------|-------------|
-| `rrate_rate` | The recorded respiratory rate, rounded to the nearest integer. |
-| `rrate_time` | The time at which the data was uploaded to REDCap. |
-| `rrate_taps` | A list of tap times separated by semicolons. The first value is the date and time of the first tap; the remaining values are the seconds elapsed since the first tap. |
+| `rrate_rate` | The recorded respiratory rate, rounded to the nearest integer. The rrate_rate field can have validation integer. |
+| `rrate_time` | The time at which the data was uploaded to REDCap. The rrate_time field can have validation Datetime w/ seconds (Y-M-D H:M:S) |
+| `rrate_taps` | A list of tap times separated by semicolons. The first value is the date and time of the first tap; the remaining values are the seconds elapsed since the first tap. This field should be a Notes field. |
 
 Remember that if your project is longitudinal, you will need to designate the instrument for the event you wish to record to in `Project Settings > Define your events and designate instruments for them > Designate Instruments for My Events`.
 
